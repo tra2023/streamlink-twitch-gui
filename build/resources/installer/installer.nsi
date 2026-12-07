@@ -109,6 +109,13 @@ Section "Create desktop shortcut" SEC_SHORTCUT_DESKTOP
 	${EndIf}
 SectionEnd
 
+Section "Create Start Menu shortcut" SEC_SHORTCUT_START_MENU
+	${If} ${SectionIsSelected} ${SEC_SHORTCUT_START_MENU}
+		SetOutPath $INSTDIR
+		CreateShortCut "$SMPROGRAMS\${DisplayName}.lnk" "$INSTDIR\${AppFile}"
+	${EndIf}
+SectionEnd
+
 
 # Uninstaller
 Section "Uninstall"
@@ -124,6 +131,7 @@ Section "Uninstall"
 	RMDir "$INSTDIR"
 
 	Delete "$DESKTOP\${DisplayName}.lnk"
+	Delete "$SMPROGRAMS\${DisplayName}.lnk"
 
 	DeleteRegKey HKLM "${RegKeyInstall}"
 	DeleteRegKey HKLM "${RegKeyUninstall}"
