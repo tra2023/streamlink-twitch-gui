@@ -1,0 +1,97 @@
+import js from "@eslint/js";
+import babelParser from "@babel/eslint-parser";
+import globals from "globals";
+
+
+export default [
+	{
+		ignores: [
+			"build/cache/**",
+			"build/releases/**",
+			"build/tmp/**",
+			"dist/**"
+		]
+	},
+
+	js.configs.recommended,
+
+	{
+		languageOptions: {
+			ecmaVersion: 2017,
+			sourceType: "module",
+			parser: babelParser,
+			parserOptions: {
+				requireConfigFile: false,
+				babelOptions: {
+					babelrc: false,
+					configFile: false,
+					parserOpts: {
+						plugins: [ "decorators-legacy" ]
+					}
+				}
+			},
+			globals: {
+				...globals.es2015,
+				...globals.commonjs,
+				...globals.node,
+				...globals.browser
+			}
+		},
+
+		rules: {
+			"no-empty": "off",
+			"no-mixed-spaces-and-tabs": "off",
+			"no-unused-vars": [ "error", { "caughtErrors": "none" } ],
+			"no-useless-assignment": "off",
+			"preserve-caught-error": "off",
+
+			"indent": "off",
+			"indent-legacy": [ "error", "tab", {
+				"SwitchCase": 1
+			}],
+			"linebreak-style": [ "error", "unix" ],
+			"max-len": [ "error", 100, {
+				"tabWidth": 4,
+				"ignoreUrls": true
+			}],
+			"no-trailing-spaces": "error",
+			"eol-last": "error",
+
+			"block-spacing": [ "error", "always" ],
+			"keyword-spacing": [ "error", {
+				"before": true,
+				"after": true
+			}],
+			"space-before-blocks": [ "error", "always" ],
+			"brace-style": [ "error", "1tbs", {
+				"allowSingleLine": true
+			}],
+			"curly": [ "error", "all" ],
+			"guard-for-in": "warn",
+
+			"semi": "error",
+			"no-sequences": "error",
+			"no-var": "error",
+			"no-redeclare": [ "error", { "builtinGlobals": true } ],
+			"no-useless-escape": "off",
+			"quotes": [ "error", "double" ],
+			"prefer-template": "error",
+			"comma-style": [ "error", "last" ],
+			"comma-dangle": [ "error", "never" ],
+
+			"dot-location": [ "error", "property" ],
+			"operator-linebreak": [ "error", "before" ],
+
+			"eqeqeq": "error",
+			"max-depth": [ "error", { "max": 4 } ],
+
+			"new-cap": [ "error", {
+				"capIsNew": false,
+				"properties": false
+			}],
+			"new-parens": "error",
+
+			"no-console": "error"
+		}
+	}
+];

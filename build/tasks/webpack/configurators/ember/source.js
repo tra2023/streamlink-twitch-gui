@@ -39,9 +39,9 @@ module.exports = function( config, grunt, isProd ) {
 				"babel-plugin-ember-modules-api-polyfill",
 				// transform decorators
 				[ "@babel/plugin-proposal-decorators", {
-					decoratorsBeforeExport: true
+					version: "legacy"
 				} ],
-				"@babel/plugin-proposal-class-properties"
+				"@babel/plugin-transform-class-properties"
 			]
 		})
 	});
